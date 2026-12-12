@@ -4,7 +4,6 @@ import { defaultSettings } from './data/defaultSettings';
 
 const generalSettings = {
   ...defaultSettings,
-  skipDocStringsFormat: true,
   formatConfOverride: {
     But: 3,
     And: 'relativeUp',

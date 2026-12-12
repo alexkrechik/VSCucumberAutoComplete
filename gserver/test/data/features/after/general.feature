@@ -26,25 +26,37 @@ Feature: Formatting feature
 		#Comment related to the next string
 		Given I prepare for something
 			"""
-    Some comment regarding prevous step
-    Separated into two lined
-        This line begins from several extra tabs
-    But this line not
+			Some comment regarding prevous step
+			Separated into two lined
+			This line begins from several extra tabs
+			But this line not
 			"""
 
 			And here is the json
 			"""
-[{"json":"text"}]
+			[
+				{
+					"json": "text"
+				}
+			]
 			"""
 
 			And here is the tagged json
 			"""
-[{"<json>":<text>}]
+			[
+				{
+					"<json>": <text>
+				}
+			]
 			"""
 
 			And here is a docstring with explicit content type
 			"""json
-[{"json":"text"}]
+			[
+				{
+					"json": "text"
+				}
+			]
 			"""
 
 
