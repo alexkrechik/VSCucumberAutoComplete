@@ -47,6 +47,30 @@ describe('format', () => {
     });
   });
 
+  it('only pretty-prints JSON doc strings when formatting is enabled', () => {
+    const payload = '[{"<json>":<text>}]';
+    const feature = [
+      'Feature: Request',
+      '  Scenario Outline: Send a request',
+      '    Given a request',
+      '      """json',
+      `      ${payload}`,
+      '      """',
+    ].join('\n');
+
+    expect(format('  ', feature, { ...defaultSettings, skipDocStringsFormat: true }))
+      .toBe(feature.replace(/\n/g, '\r\n'));
+    expect(format('  ', feature, defaultSettings)).toContain([
+      '"""json',
+      '      [',
+      '        {',
+      '          "<json>": <text>',
+      '        }',
+      '      ]',
+      '      """',
+    ].join('\n'));
+  });
+
   it('formats a feature without doc strings', () => {
     const feature = ['Feature: Plain feature', 'Scenario: Plain scenario'].join(
       '\n'

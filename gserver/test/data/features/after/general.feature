@@ -34,29 +34,17 @@ Feature: Formatting feature
 
 			And here is the json
 			"""
-			[
-				{
-					"json": "text"
-				}
-			]
+[{"json":"text"}]
 			"""
 
 			And here is the tagged json
 			"""
-			[
-				{
-					"<json>": <text>
-				}
-			]
+[{"<json>":<text>}]
 			"""
 
 			And here is a docstring with explicit content type
 			"""json
-			[
-				{
-					"json": "text"
-				}
-			]
+[{"json":"text"}]
 			"""
 
 
