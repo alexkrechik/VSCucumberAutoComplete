@@ -1,16 +1,12 @@
 import * as fs from 'fs';
-import * as strip from 'strip-comments';
+import strip from 'strip-comments';
+import md5 from 'md5';
+import * as process from 'process';
+import { pathToFileURL } from 'node:url';
 import { Range } from 'vscode-languageserver';
-import * as md5 from 'md5';
 
-export function getOSPath(path: string): string {
-    /* Add suffics for the provided path
-     * 'file://' for the non-windows OS's or file:/// for Windows */
-    if (/^win/.test(require('process').platform)) {
-        return 'file:///' + path;
-    } else {
-        return 'file:' + path;
-    }
+export function getOSPath(filePath: string): string {
+    return pathToFileURL(filePath).toString();
 }
 
 export function getFileContent(filePath: string): string {
@@ -22,7 +18,7 @@ export function getFileContent(filePath: string): string {
 }
 
 export function clearComments(text: string): string {
-    return strip(text, { silent: true, preserveNewlines: true });
+    return strip(text, { preserveNewlines: true });
 }
 
 export function clearGherkinComments(text: string): string {
@@ -40,7 +36,7 @@ export function clearGherkinComments(text: string): string {
         })
         .join('\r\n');
     //Clear all the other comments
-    return strip(text, { silent: true, preserveNewlines: true });
+    return strip(text, { preserveNewlines: true });
 }
 
 export function getMD5Id(str: string): string {
@@ -48,11 +44,17 @@ export function getMD5Id(str: string): string {
 }
 
 export function escapeRegExp(str: string): string {
-    return str.replace(/[\-\[\]\/\{\}\(\)\*\+\?\.\\\^\$\|]/g, '\$&');
+    // 'Escape' symbols would be ignored by `new RegExp`, but will allow to skip errors
+    // TODO - do we need this now???
+    return str;
+}
+
+export function escaprRegExpForPureText(str: string): string {
+    return str.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&');
 }
 
 export function getTextRange(filePath: string, text: string): Range {
-    const fileContent = this.getFileContent(filePath);
+    const fileContent = getFileContent(filePath);
     const contentArr = fileContent.split(/\r?\n/g);
     for (let i = 0; i < contentArr.length; i++) {
         const find = contentArr[i].indexOf(text);
@@ -63,6 +65,10 @@ export function getTextRange(filePath: string, text: string): Range {
             };
         }
     }
+    return {
+        start: { line: 0, character: 0 },
+        end: { line: 0, character: 0 }
+    };
 }
 
 export function getSortPrefix(num: number, count: number): string {
