@@ -26,10 +26,10 @@ Feature: Formatting feature
 		#Comment related to the next string
 		Given I prepare for something
 			"""
-    Some comment regarding prevous step
-    Separated into two lined
-        This line begins from several extra tabs
-    But this line not
+			Some comment regarding prevous step
+			Separated into two lined
+			This line begins from several extra tabs
+			But this line not
 			"""
 
 			And here is the json

@@ -4,7 +4,6 @@ import { defaultSettings } from './data/defaultSettings';
 
 const generalSettings = {
   ...defaultSettings,
-  skipDocStringsFormat: true,
   formatConfOverride: {
     But: 3,
     And: 'relativeUp',
@@ -45,6 +44,30 @@ describe('format', () => {
           expect(formatted[i]).toStrictEqual(after[i]))
       );
     });
+  });
+
+  it('only pretty-prints JSON doc strings when formatting is enabled', () => {
+    const payload = '[{"<json>":<text>}]';
+    const feature = [
+      'Feature: Request',
+      '  Scenario Outline: Send a request',
+      '    Given a request',
+      '      """json',
+      `      ${payload}`,
+      '      """',
+    ].join('\n');
+
+    expect(format('  ', feature, { ...defaultSettings, skipDocStringsFormat: true }))
+      .toBe(feature.replace(/\n/g, '\r\n'));
+    expect(format('  ', feature, defaultSettings)).toContain([
+      '"""json',
+      '      [',
+      '        {',
+      '          "<json>": <text>',
+      '        }',
+      '      ]',
+      '      """',
+    ].join('\n'));
   });
 
   it('formats a feature without doc strings', () => {

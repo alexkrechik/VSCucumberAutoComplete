@@ -175,7 +175,7 @@ function formatTables(text: string) {
 }
 
 
-function formatJson(textBody: string, indent: string) {
+function formatJsonDocStrings(textBody: string, indent: string) {
     const rxTextBlock = /^\s*""".*$([\s\S.]*?)"""/gm;
     const rxQuoteBegin = /""".*$/gm;
 
@@ -246,7 +246,9 @@ export function format(indent: string, text: string, settings: Settings): string
     text = formatTables(text);
 
     // JSON beautifier
-    text = formatJson(text, indent);
+    if (!settings.skipDocStringsFormat) {
+        text = formatJsonDocStrings(text, indent);
+    }
 
     return text;
 
