@@ -1,16 +1,21 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "configurations": [
     {
-      "name": "Launch Extension + VSCode",
+      "name": "Launch Client",
       "type": "extensionHost",
       "request": "launch",
       "runtimeExecutable": "${execPath}",
-      "args": ["--extensionDevelopmentPath=${workspaceRoot}/gclient"],
-      "stopOnEntry": false,
-      "sourceMaps": true,
-      "outFiles": ["${workspaceRoot}/gclient/out/src/**/*.js"],
-      "preLaunchTask": "npm"
+      "args": ["--extensionDevelopmentPath=${workspaceRoot}"],
+      "outFiles": [
+				"${workspaceRoot}/gclient/out/**/*.js",
+				"${workspaceRoot}/gserver/out/**/*.js"
+			],
+			"autoAttachChildProcesses": true,
+			"preLaunchTask": {
+				"type": "npm",
+				"script": "watch"
+			}
     },
     {
       "name": "Attach to Language Server",
@@ -18,6 +23,23 @@
       "request": "attach",
       "skipFiles": ["<node_internals>/**"],
       "type": "node"
+    },
+    {
+      "name": "Extension Tests",
+      "type": "extensionHost",
+      "request": "launch",
+      "testConfiguration": "${workspaceFolder}/.vscode-test.mjs",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}"],
+      "outFiles": [
+        "${workspaceFolder}/.vscode-test/out/**/*.js",
+        "${workspaceFolder}/gclient/out/**/*.js",
+        "${workspaceFolder}/gserver/out/**/*.js"
+      ],
+      "autoAttachChildProcesses": true,
+      "preLaunchTask": {
+        "type": "npm",
+        "script": "compile:e2e"
+      }
     },
     {
       "name": "Debug Server Tests",

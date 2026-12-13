@@ -51,6 +51,7 @@ And here is a docstring with explicit content type
 @Other
 Scenario: Some other scenario
 
+Wenn ich Deutsch lerne
 When I do something
 And do another thing
 Then I should have a valid result
@@ -63,7 +64,7 @@ Scenario: Should properly format star gherkin word
 * I do something
 
 
-Scenario Outline: feeding a suckler cow
+				Scenario Outline: feeding a suckler cow
 
 Given the cow weighs <weight> kg
 When we calculate the feeding requirements
@@ -77,6 +78,6 @@ Examples:
 |575|31500 |255 |
 | 600000|37000| 305|
 |345|340\|350\|360|   100|
-|345|   340  \| 350 \|   360|   100|
+|346|   340  \| 350 \|   360|   100|
 
 #Last string with comment

@@ -26,10 +26,10 @@ Feature: Formatting feature
 		#Comment related to the next string
 		Given I prepare for something
 			"""
-    Some comment regarding prevous step
-    Separated into two lined
-        This line begins from several extra tabs
-    But this line not
+			Some comment regarding prevous step
+			Separated into two lined
+			This line begins from several extra tabs
+			But this line not
 			"""
 
 			And here is the json
@@ -63,6 +63,7 @@ Feature: Formatting feature
 	@Other
 	Scenario: Some other scenario
 
+		Wenn ich Deutsch lerne
 		When I do something
 		And do another thing
 		Then I should have a valid result
@@ -88,7 +89,7 @@ Scenario Outline: feeding a suckler cow
 			| 500    | 29500000             | 245     |
 			| 575    | 31500                | 255     |
 			| 600000 | 37000                | 305     |
-			| 345    | 340 \|350 \|360      | 100     |
-			| 345    | 340  \| 350 \|   360 | 100     |
+			| 345    | 340\|350\|360        | 100     |
+			| 346    | 340  \| 350 \|   360 | 100     |
 
 #Last string with comment

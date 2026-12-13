@@ -1,14 +1,15 @@
 {
 	"compilerOptions": {
-		"target": "es6",
-		"module": "commonjs",
-		"moduleResolution": "node",
+		"target": "es2020",
+		"lib": ["es2020"],
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
 		"sourceMap": true,
-		"lib" : [ "es2016" ],
-		"outDir": "../gclient/server"
+		"strict": true,
+		"outDir": "out",
+		"rootDir": "src",
+		"types": ["node"]
 	},
-	"exclude": [
-		"node_modules",
-		"test"
-	]
+	"include": ["src"],
+	"exclude": ["node_modules", ".vscode-test", "test"]
 }

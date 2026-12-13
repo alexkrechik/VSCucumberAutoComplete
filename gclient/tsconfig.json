@@ -1,14 +1,13 @@
 {
 	"compilerOptions": {
-		"target": "es6",
 		"module": "commonjs",
-		"moduleResolution": "node",
-		"outDir": "out/src",
-		"lib": [ "es2016" ],
-		"sourceMap": true
+		"target": "es2020",
+		"lib": ["es2020"],
+		"outDir": "out",
+		"rootDir": "src",
+		"sourceMap": true,
+		"types": ["node"]
 	},
-	"exclude": [
-		"node_modules",
-		"server"
-	]
+	"include": ["src"],
+	"exclude": ["node_modules", ".vscode-test", "test"]
 }
